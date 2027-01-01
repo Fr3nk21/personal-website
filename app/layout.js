@@ -3,7 +3,6 @@ import './globals.css';
 import ThemeProvider from './components/ThemeProvider';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
-import LoadingScreen from './components/LoadingScreen';
 import CookieBanner from './components/CookieBanner';
 import WhatsAppButton from './components/WhatsAppButton';
 
@@ -104,15 +103,8 @@ export default function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <link
-  rel="preload"
-  as="image"
-  href="/videos/toyota-thumb.webp"
-  fetchPriority="high"
-/>
       </head>
       <body suppressHydrationWarning>
-      <LoadingScreen />
         <ThemeProvider>
           {children}
           <WhatsAppButton />
