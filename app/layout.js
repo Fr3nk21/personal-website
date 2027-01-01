@@ -13,42 +13,6 @@ const manrope = Manrope({
   display: 'swap',
 });
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  '@id': 'https://francescobugugnoli.com/#person',
-  name: 'Francesco Bugugnoli',
-  jobTitle: 'Videographer & Photographer',
-  description: 'Italian-born videographer and photographer based in Richmond, Melbourne.',
-  url: 'https://francescobugugnoli.com/',
-  telephone: '+61476278891',
-  email: 'hello@francescobugugnoli.com',
-  sameAs: ['https://www.instagram.com/francesco_bugugnoli/'],
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Richmond',
-    addressRegion: 'VIC',
-    postalCode: '3121',
-    addressCountry: 'AU',
-  },
-  geo: {
-    '@type': 'GeoCoordinates',
-    latitude: -37.8199,
-    longitude: 144.9834,
-  },
-  areaServed: [
-    'Richmond',
-    'Fitzroy',
-    'Collingwood',
-    'South Yarra',
-    'Carlton',
-    'Northcote',
-    'Brunswick',
-    'Melbourne CBD',
-    'Victoria',
-  ],
-};
-
 export const viewport = {
   width: 'device-width',
   initialScale: 1,
@@ -98,10 +62,6 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var s=localStorage.getItem('theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;var t=s||(d?'dark':'light');document.documentElement.classList.add(t);}catch(e){}})();`,
           }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
       <body suppressHydrationWarning>

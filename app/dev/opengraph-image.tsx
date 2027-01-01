@@ -14,7 +14,7 @@ export default function Image() {
         }}
       >
         <div style={{ fontSize: 34, color: '#C47A4A' }}>Francesco Bugugnoli / dev</div>
-        <div style={{ fontSize: 76, marginTop: 24 }}>I build web apps and tools.</div>
+        <div style={{ fontSize: 76, marginTop: 24 }}>I turn manual work into software.</div>
       </div>
     ),
     size,
