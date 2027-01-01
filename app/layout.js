@@ -4,6 +4,9 @@ import ThemeProvider from './components/ThemeProvider';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import LoadingScreen from './components/LoadingScreen';
+import Nav from './components/Nav';
+import Footer from './components/Footer';
+import CookieBanner from './components/CookieBanner';
 
 const manrope = Manrope({
   subsets: ['latin'],
@@ -112,7 +115,10 @@ export default function RootLayout({ children }) {
       <body suppressHydrationWarning>
       <LoadingScreen />
         <ThemeProvider>
+          <Nav />
           {children}
+          <Footer />
+          <CookieBanner />
         </ThemeProvider>
         <Analytics />
         <SpeedInsights />

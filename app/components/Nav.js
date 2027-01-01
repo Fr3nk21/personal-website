@@ -1,13 +1,24 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useTheme } from './ThemeProvider';
+
+// Sections live on the home page, so links start with "/" to work from any page.
+const LINKS = [
+  { label: 'Work', href: '/#hero' },
+  { label: 'About', href: '/#about' },
+  { label: 'Services', href: '/#services' },
+  { label: 'Contact', href: '/#contact' },
+];
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
   const { toggleTheme } = useTheme();
+  const isHome = usePathname() === '/';
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -16,6 +27,7 @@ export default function Nav() {
   }, []);
 
   useEffect(() => {
+    if (!isHome) return;
     // Section IDs in document order, matching the nav links below.
     const sectionIds = ['hero', 'services', 'about', 'contact'];
 
@@ -36,7 +48,7 @@ export default function Nav() {
     window.addEventListener('scroll', onSpyScroll, { passive: true });
     onSpyScroll(); // run once on mount
     return () => window.removeEventListener('scroll', onSpyScroll);
-  }, []);
+  }, [isHome]);
 
   return (
     <nav
@@ -61,7 +73,7 @@ export default function Nav() {
         }}
       >
         {/* Logo */}
-        <a
+        <Link
           href="/"
           style={{
             fontFamily: 'var(--font-manrope), sans-serif',
@@ -73,7 +85,7 @@ export default function Nav() {
           }}
         >
           Francesco Bugugnoli
-        </a>
+        </Link>
 
         {/* Desktop nav */}
         <ul
@@ -87,17 +99,12 @@ export default function Nav() {
           }}
           className="hidden-mobile"
         >
-          {[
-            { label: 'Work', href: '#hero' },
-            { label: 'About', href: '#about' },
-            { label: 'Services', href: '#services' },
-            { label: 'Contact', href: '#contact' },
-          ].map((link) => {
-            const sectionId = link.href.replace('#', '');
-            const isActive = activeSection === sectionId;
+          {LINKS.map((link) => {
+            const sectionId = link.href.replace('/#', '');
+            const isActive = isHome && activeSection === sectionId;
             return (
               <li key={link.label}>
-                <a
+                <Link
                   href={link.href}
                   style={{
                     color: isActive ? 'var(--sienna)' : 'var(--taupe)',
@@ -112,7 +119,7 @@ export default function Nav() {
                   onMouseLeave={(e) => { if (!isActive) e.currentTarget.style.color = 'var(--taupe)'; }}
                 >
                   {link.label}
-                </a>
+                </Link>
               </li>
             );
           })}
@@ -181,23 +188,20 @@ export default function Nav() {
             padding: '1.5rem 2rem',
           }}
         >
-          {[
-            { label: 'Work', href: '#hero' },
-            { label: 'About', href: '#about' },
-            { label: 'Services', href: '#services' },
-            { label: 'Contact', href: '#contact' },
-          ].map((link) => {
-            const sectionId = link.href.replace('#', '');
-            const isActive = activeSection === sectionId;
+          {LINKS.map((link) => {
+            const sectionId = link.href.replace('/#', '');
+            const isActive = isHome && activeSection === sectionId;
             return (
-              <a
+              <Link
                 key={link.label}
                 href={link.href}
                 onClick={(e) => {
-                  e.preventDefault();
-                  const el = document.querySelector(link.href);
-                  if (el) el.scrollIntoView({ behavior: 'smooth' });
                   setMenuOpen(false);
+                  const el = document.getElementById(sectionId);
+                  if (el) {
+                    e.preventDefault();
+                    el.scrollIntoView({ behavior: 'smooth' });
+                  }
                 }}
                 style={{
                   display: 'block',
@@ -212,7 +216,7 @@ export default function Nav() {
                 }}
               >
                 {link.label}
-              </a>
+              </Link>
             );
           })}
         </div>
