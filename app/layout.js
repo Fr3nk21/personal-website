@@ -3,7 +3,6 @@ import './globals.css';
 import ThemeProvider from './components/ThemeProvider';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
-import LoadingScreen from './components/LoadingScreen';
 import CookieBanner from './components/CookieBanner';
 import WhatsAppButton from './components/WhatsAppButton';
 
@@ -13,42 +12,6 @@ const manrope = Manrope({
   variable: '--font-manrope',
   display: 'swap',
 });
-
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  '@id': 'https://francescobugugnoli.com/#person',
-  name: 'Francesco Bugugnoli',
-  jobTitle: 'Videographer & Photographer',
-  description: 'Italian-born videographer and photographer based in Richmond, Melbourne.',
-  url: 'https://francescobugugnoli.com/',
-  telephone: '+61476278891',
-  email: 'hello@francescobugugnoli.com',
-  sameAs: ['https://www.instagram.com/francesco_bugugnoli/'],
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Richmond',
-    addressRegion: 'VIC',
-    postalCode: '3121',
-    addressCountry: 'AU',
-  },
-  geo: {
-    '@type': 'GeoCoordinates',
-    latitude: -37.8199,
-    longitude: 144.9834,
-  },
-  areaServed: [
-    'Richmond',
-    'Fitzroy',
-    'Collingwood',
-    'South Yarra',
-    'Carlton',
-    'Northcote',
-    'Brunswick',
-    'Melbourne CBD',
-    'Victoria',
-  ],
-};
 
 export const viewport = {
   width: 'device-width',
@@ -100,19 +63,8 @@ export default function RootLayout({ children }) {
             __html: `(function(){try{var s=localStorage.getItem('theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;var t=s||(d?'dark':'light');document.documentElement.classList.add(t);}catch(e){}})();`,
           }}
         />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-        <link
-  rel="preload"
-  as="image"
-  href="/videos/toyota-thumb.webp"
-  fetchPriority="high"
-/>
       </head>
       <body suppressHydrationWarning>
-      <LoadingScreen />
         <ThemeProvider>
           {children}
           <WhatsAppButton />

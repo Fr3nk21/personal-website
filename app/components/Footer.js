@@ -1,5 +1,7 @@
 'use client';
 
+import Link from 'next/link';
+
 export default function Footer() {
   return (
     <footer
@@ -61,6 +63,9 @@ export default function Footer() {
               <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none" />
             </svg>
           </a>
+          <Link href="/dev" style={{ color: 'rgba(244,239,229,0.5)', fontSize: '0.75rem' }}>
+            Dev work
+          </Link>
           <button
             onClick={() => window.dispatchEvent(new CustomEvent('show-privacy'))}
             style={{
